@@ -228,7 +228,7 @@
           "name": "What is the on-time streak?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "When you mark services done before they become overdue, AutoEase counts them. Once you have two or more on-time services in a row, a streak badge appears on the dashboard. Services you enter on “When was each service last done?” aren’t marked on time or late, so the streak starts with the next service you mark done."
+            "text": "When you mark services done before they become overdue, AutoEase counts them. Once you have two or more on-time services in a row, a streak badge appears on the dashboard. Only a late service ends it. Services you enter on “When was each service last done?” and repairs you log aren’t marked on time or late, so they neither count toward the streak nor break it."
           }
         },
         {
@@ -268,7 +268,15 @@
           "name": "What’s in the service log?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every service you mark as done: what it was, the date, the mileage, the cost if you entered one, and whether it was done on time. Services you enter on “When was each service last done?” show there too, without an on-time mark. Recalls you mark as fixed show there too, with the recall’s NHTSA campaign number and the date you marked it; they have no cost and don’t count toward your total. The Service tab also shows your lifetime total spent."
+            "text": "Every service you mark as done: what it was, the date, the mileage, the cost if you entered one, and whether it was done on time. Services you enter on “When was each service last done?” and repairs you log show there too, without an on-time mark. Recalls you mark as fixed show there too, with the recall’s NHTSA campaign number and the date you marked it; they have no cost and don’t count toward your total. The Service tab also shows your lifetime total spent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I log a repair that isn’t on a schedule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the Service tab, tap Log a repair. Pick a suggestion like Brake Pads or type what was done, check the mileage and date (your current mileage and today unless you change them) and, if you like, add the cost. The repair goes in your service log and its CSV export, and in the Resale Report if you have AutoEase Plus. It doesn’t set a reminder; for a service that repeats, use Add item on the Garage tab instead."
           }
         },
         {
@@ -316,7 +324,7 @@
           "name": "What is the to-fix list?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A place to jot down small things you’ve noticed, like a squeaky brake or a rattle, so you remember them at your next service. Tap a note when it’s fixed: resolved notes move to a dated history below. Tap the trash icon to delete a note."
+            "text": "A place to jot down small things you’ve noticed, like a squeaky brake or a rattle, so you remember them at your next service. Tap a note when it’s fixed: AutoEase offers to add it to your service log as a repair, and resolved notes move to a dated history below. Tap the trash icon to delete a note."
           }
         },
         {
@@ -719,7 +727,7 @@
           <details class="faq-item" id="streak">
             <summary>What is the on-time streak?</summary>
             <div class="faq-answer">
-              <p>When you mark services done before they become overdue, AutoEase counts them. Once you have two or more on-time services in a row, a streak badge appears on the dashboard. Services you enter on “When was each service last done?” aren’t marked on time or late, so the streak starts with the next service you mark done.</p>
+              <p>When you mark services done before they become overdue, AutoEase counts them. Once you have two or more on-time services in a row, a streak badge appears on the dashboard. Only a late service ends it. Services you enter on “When was each service last done?” and repairs you log aren’t marked on time or late, so they neither count toward the streak nor break it.</p>
             </div>
           </details>
         </section>
@@ -755,7 +763,13 @@
           <details class="faq-item" id="whats-logged">
             <summary>What’s in the service log?</summary>
             <div class="faq-answer">
-              <p>Every service you mark as done: what it was, the date, the mileage, the cost if you entered one, and whether it was done on time. Services you enter on “When was each service last done?” show there too, without an on-time mark. Recalls you mark as fixed show there too, with the recall’s NHTSA campaign number and the date you marked it; they have no cost and don’t count toward your total. The Service tab also shows your lifetime total spent.</p>
+              <p>Every service you mark as done: what it was, the date, the mileage, the cost if you entered one, and whether it was done on time. Services you enter on “When was each service last done?” and repairs you log show there too, without an on-time mark. Recalls you mark as fixed show there too, with the recall’s NHTSA campaign number and the date you marked it; they have no cost and don’t count toward your total. The Service tab also shows your lifetime total spent.</p>
+            </div>
+          </details>
+          <details class="faq-item" id="log-repair">
+            <summary>How do I log a repair that isn’t on a schedule?</summary>
+            <div class="faq-answer">
+              <p>On the Service tab, tap Log a repair. Pick a suggestion like Brake Pads or type what was done, check the mileage and date (your current mileage and today unless you change them) and, if you like, add the cost. The repair goes in your service log and its CSV export, and in the Resale Report if you have AutoEase Plus. It doesn’t set a reminder; for a service that repeats, use Add item on the Garage tab instead.</p>
             </div>
           </details>
           <details class="faq-item" id="export-csv">
@@ -797,7 +811,7 @@
           <details class="faq-item" id="what-to-fix">
             <summary>What is the to-fix list?</summary>
             <div class="faq-answer">
-              <p>A place to jot down small things you’ve noticed, like a squeaky brake or a rattle, so you remember them at your next service. Tap a note when it’s fixed: resolved notes move to a dated history below. Tap the trash icon to delete a note.</p>
+              <p>A place to jot down small things you’ve noticed, like a squeaky brake or a rattle, so you remember them at your next service. Tap a note when it’s fixed: AutoEase offers to add it to your service log as a repair, and resolved notes move to a dated history below. Tap the trash icon to delete a note.</p>
             </div>
           </details>
         </section>
