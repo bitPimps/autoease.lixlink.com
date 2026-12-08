@@ -25,9 +25,12 @@ assets/img/            favicons, app icon, og-image.png (1200×630), badge-app-s
 
 Screenshots come from `store/app-store/screenshots/iphone-6.3/` in the app repo, resized to 460×1000 WebP. Refresh them when the store screenshots change, and check the alt text in `index.html`.
 
+## Analytics
+
+Every page loads Google Tag Manager container `GTM-WCP6WW5X` (LIXLINK account, `autoease.lixlink.com`): the `<script>` snippet first thing in `<head>`, the `<noscript>` snippet first thing in `<body>`. GA4 (`G-3ENE0D36Z0`) is a Google tag inside the container, not in the HTML. A new page needs both snippets; CI checks that every page has them and that no other container id appears. The privacy policy (`privacy.html#analytics`) describes GA4 on the site.
+
 ## Before launch
 
-- **Analytics:** add the GTM container. Each page has two marker comments, `<!-- GTM head: … -->` (first thing in `<head>`) and `<!-- GTM body: … -->` (first thing in `<body>`); replace them with the container's `<script>` and `<noscript>` snippets. GA4 is configured in the container, not in the HTML. The privacy policy already describes GA4 on the site. Then add a CI check for the container id, as on glowscroll.lixlink.com
 - **Still to check on a device:** the restore-on-a-new-phone flow (Welcome → Restore from a backup) the Help Center describes in `faq.html#restore`; it's in the app's `docs/uat-plan.md`
 
 ## Deployment
@@ -40,7 +43,7 @@ Custom domain (manual, account owner):
 
 ## Checks
 
-`.github/workflows/check.yml` runs [lychee](https://github.com/lycheeverse/lychee) on every PR and push to `main` and fails on a broken internal link, image or `#anchor`. It also checks that FAQPage JSON-LD matches the visible FAQ. Locally:
+`.github/workflows/check.yml` runs [lychee](https://github.com/lycheeverse/lychee) on every PR and push to `main` and fails on a broken internal link, image or `#anchor`. It also checks that FAQPage JSON-LD matches the visible FAQ. And it checks that every page loads GTM container `GTM-WCP6WW5X` once as the `<script>` and once as the `<noscript>`, and that no other container id appears. Locally:
 
 ```
 lychee --offline --root-dir "$PWD" --index-files index.html --include-fragments '**/*.html'
