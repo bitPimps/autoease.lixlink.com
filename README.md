@@ -43,7 +43,7 @@ Custom domain (manual, account owner):
 
 ## Checks
 
-`.github/workflows/check.yml` runs [lychee](https://github.com/lycheeverse/lychee) on every PR and push to `main` and fails on a broken internal link, image or `#anchor`. It also checks that FAQPage JSON-LD matches the visible FAQ. Locally:
+`.github/workflows/check.yml` runs [lychee](https://github.com/lycheeverse/lychee) on every PR and push to `main` and fails on a broken internal link, image or `#anchor`. It also checks that FAQPage JSON-LD matches the visible FAQ. And it checks that every page loads GTM container `GTM-WCP6WW5X` once as the `<script>` and once as the `<noscript>`, and that no other container id appears. Locally:
 
 ```
 lychee --offline --root-dir "$PWD" --index-files index.html --include-fragments '**/*.html'
