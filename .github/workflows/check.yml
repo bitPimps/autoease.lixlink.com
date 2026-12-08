@@ -21,6 +21,17 @@ jobs:
       - name: Check FAQ structured data matches the page
         run: python3 .github/scripts/check_faq_schema.py
 
+      # Every page loads AutoEase's own GTM container (script + noscript), and no
+      # other container. GA4 (G-3ENE0D36Z0) is configured inside the container.
+      - name: Check GTM container
+        run: |
+          status=0
+          for f in $(find . -name '*.html' -not -path './.git/*'); do
+            [ "$(grep -o 'GTM-WCP6WW5X' "$f" | wc -l)" -eq 2 ] || { echo "$f: needs GTM-WCP6WW5X in its script and noscript"; status=1; }
+          done
+          if grep -rEn --include='*.html' 'GTM-[A-Z0-9]+' . | grep -v 'GTM-WCP6WW5X'; then echo "Other GTM container found"; status=1; fi
+          exit $status
+
       # Internal links only: pages use root-relative paths (/faq.html, /#pricing),
       # which --root-dir and --index-files resolve like GitHub Pages does. Checks
       # pages, images and #anchors; external sites are skipped (--offline) so a
